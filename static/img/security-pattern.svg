@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="620" viewBox="0 0 1200 620" role="img" aria-label="Abstract security network pattern">
+  <rect width="1200" height="620" fill="#08335f"/>
+  <g fill="none" stroke="#27c4df" stroke-opacity=".22" stroke-width="2">
+    <path d="M80 140h210l88 80h220l120-116h180l118 92h104"/>
+    <path d="M120 430h160l140-126h176l92 88h194l94-74h144"/>
+    <path d="M204 88v220M488 140v282M760 90v210M1014 172v306"/>
+  </g>
+  <g fill="#a6f1ff" fill-opacity=".45">
+    <circle cx="80" cy="140" r="7"/>
+    <circle cx="290" cy="140" r="7"/>
+    <circle cx="378" cy="220" r="7"/>
+    <circle cx="598" cy="220" r="7"/>
+    <circle cx="718" cy="104" r="7"/>
+    <circle cx="898" cy="104" r="7"/>
+    <circle cx="1016" cy="196" r="7"/>
+    <circle cx="280" cy="430" r="7"/>
+    <circle cx="420" cy="304" r="7"/>
+    <circle cx="596" cy="304" r="7"/>
+    <circle cx="688" cy="392" r="7"/>
+    <circle cx="882" cy="392" r="7"/>
+    <circle cx="976" cy="318" r="7"/>
+  </g>
+</svg>

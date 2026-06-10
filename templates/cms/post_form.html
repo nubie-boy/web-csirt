@@ -1,0 +1,78 @@
+{% extends "cms/base.html" %}
+{% load static %}
+
+{% block title %}{{ page_title }}{% endblock %}
+{% block heading %}{{ page_title }}{% endblock %}
+
+{% block content %}
+<form class="editor-form" method="post" enctype="multipart/form-data" id="post-form">
+  {% csrf_token %}
+  <section class="editor-layout">
+    <div class="panel editor-panel">
+      <div class="field">
+        <label for="{{ form.title.id_for_label }}">{{ form.title.label }}</label>
+        {{ form.title }}
+        {{ form.title.errors }}
+      </div>
+      <div class="field">
+        <label for="{{ form.excerpt.id_for_label }}">{{ form.excerpt.label }}</label>
+        {{ form.excerpt }}
+        {{ form.excerpt.errors }}
+      </div>
+      <div class="field">
+        <label>{{ form.body.label }}</label>
+        <div class="editor-toolbar" aria-label="Toolbar editor">
+          <button type="button" data-command="formatBlock" data-value="p">Paragraf</button>
+          <button type="button" data-command="formatBlock" data-value="h2">Judul Bagian</button>
+          <button type="button" data-command="bold"><strong>B</strong></button>
+          <button type="button" data-command="italic"><em>I</em></button>
+          <button type="button" data-command="insertUnorderedList">Daftar</button>
+          <button type="button" data-command="createLink">Tautan</button>
+          <button type="button" id="image-trigger">Tambah Gambar</button>
+        </div>
+        <div class="visual-editor" id="visual-editor" contenteditable="true">{{ form.body.value|default:""|safe }}</div>
+        {{ form.body }}
+        {{ form.body.errors }}
+        <input type="file" id="inline-image-input" accept="image/*" hidden>
+        <p class="help-text" id="upload-status">Klik "Tambah Gambar" untuk menyisipkan gambar di posisi kursor.</p>
+      </div>
+    </div>
+    <aside class="panel publish-panel">
+      <h2>Publikasi</h2>
+      <label class="check-row">{{ form.published }} <span>{{ form.published.label }}</span></label>
+      <button class="button primary wide" type="submit">Simpan artikel</button>
+      {% if post and post.published %}
+        <a class="button secondary wide" href="{{ post.get_absolute_url }}" target="_blank" rel="noopener">Lihat artikel</a>
+      {% endif %}
+      <hr>
+      <div class="field">
+        <label for="{{ form.category.id_for_label }}">{{ form.category.label }}</label>
+        {{ form.category }}
+        {{ form.category.errors }}
+      </div>
+      <div class="field">
+        <label for="{{ form.slug.id_for_label }}">{{ form.slug.label }}</label>
+        {{ form.slug }}
+        <p class="help-text">{{ form.slug.help_text }}</p>
+        {{ form.slug.errors }}
+      </div>
+      <div class="field">
+        <label for="{{ form.image.id_for_label }}">{{ form.image.label }}</label>
+        {{ form.image }}
+        <p class="help-text">{{ form.image.help_text }}</p>
+        {{ form.image.errors }}
+      </div>
+    </aside>
+  </section>
+</form>
+{% endblock %}
+
+{% block scripts %}
+<script>
+  window.cmsEditorConfig = {
+    uploadUrl: "{% url 'cms:inline_image_upload' %}",
+    csrfToken: "{{ csrf_token }}"
+  };
+</script>
+<script src="{% static 'js/cms-editor.js' %}"></script>
+{% endblock %}

@@ -1,0 +1,43 @@
+{% extends "portal/base.html" %}
+
+{% block title %}Profil - {{ site_name }}{% endblock %}
+
+{% block content %}
+<section class="page-head">
+  <div class="container">
+    <p class="eyebrow">Profil</p>
+    <h1>Profil CSIRT</h1>
+  </div>
+</section>
+<section class="section">
+  <div class="container content-layout">
+    <div class="prose">
+      {% if profile %}
+        <h2>{{ profile.name }}</h2>
+        {{ profile.content|safe }}
+        {% if profile.link %}<p><a class="button secondary" href="{{ profile.link }}">Tautan Rujukan</a></p>{% endif %}
+      {% else %}
+        <p>Profil CSIRT dapat ditambahkan melalui Django admin.</p>
+      {% endif %}
+    </div>
+    <aside class="sidebar">
+      <section class="side-box">
+        <h2>RFC 2350</h2>
+        {% for file in public_files %}
+          <a class="download-row" href="{{ file.file.url }}">{{ file.name }}</a>
+        {% empty %}
+          <p>File RFC 2350 belum tersedia.</p>
+        {% endfor %}
+      </section>
+      <section class="side-box">
+        <h2>PGP Key</h2>
+        {% for key in public_keys %}
+          <a class="download-row" href="{{ key.file.url }}">{{ key.name }}</a>
+        {% empty %}
+          <p>Public key belum tersedia.</p>
+        {% endfor %}
+      </section>
+    </aside>
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,22 @@
+{% extends "cms/base.html" %}
+
+{% block title %}Dashboard{% endblock %}
+
+{% block content %}
+<section class="stat-grid">
+  <article class="stat-card"><span>Total Artikel</span><strong>{{ post_count }}</strong></article>
+  <article class="stat-card"><span>Sudah Terbit</span><strong>{{ published_count }}</strong></article>
+  <article class="stat-card"><span>Draft</span><strong>{{ draft_count }}</strong></article>
+  <article class="stat-card"><span>Kategori</span><strong>{{ category_count }}</strong></article>
+</section>
+<section class="panel">
+  <div class="panel-head">
+    <div>
+      <p class="eyebrow">Aktivitas Terbaru</p>
+      <h2>Artikel terakhir diperbarui</h2>
+    </div>
+    <a class="button primary" href="{% url 'cms:post_create' %}">Tulis artikel</a>
+  </div>
+  {% include "cms/partials/post_table.html" with posts=recent_posts compact=True %}
+</section>
+{% endblock %}

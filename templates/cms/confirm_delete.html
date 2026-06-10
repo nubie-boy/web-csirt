@@ -1,0 +1,20 @@
+{% extends "cms/base.html" %}
+
+{% block title %}Hapus {{ kind }}{% endblock %}
+{% block heading %}Hapus {{ kind }}{% endblock %}
+
+{% block content %}
+<section class="panel narrow-panel">
+  <h2>Yakin ingin menghapus?</h2>
+  <p><strong>{{ object }}</strong> akan dihapus permanen.</p>
+  <form class="confirm-actions" method="post">
+    {% csrf_token %}
+    <button class="button danger" type="submit">Ya, hapus</button>
+    {% if kind == "artikel" %}
+      <a class="button secondary" href="{% url 'cms:post_list' %}">Batal</a>
+    {% else %}
+      <a class="button secondary" href="{% url 'cms:category_list' %}">Batal</a>
+    {% endif %}
+  </form>
+</section>
+{% endblock %}

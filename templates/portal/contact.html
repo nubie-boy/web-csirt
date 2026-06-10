@@ -1,0 +1,40 @@
+{% extends "portal/base.html" %}
+
+{% block title %}Kontak - {{ site_name }}{% endblock %}
+
+{% block content %}
+<section class="page-head">
+  <div class="container">
+    <p class="eyebrow">Kontak</p>
+    <h1>Hubungi CSIRT</h1>
+  </div>
+</section>
+<section class="section">
+  <div class="container contact-grid">
+    <div class="prose">
+      {% if contact %}
+        <h2>{{ contact.name }}</h2>
+        <p>{{ contact.address }}</p>
+        <p>{{ contact.telephone }}</p>
+        <p><a href="mailto:{{ contact.email }}">{{ contact.email }}</a></p>
+      {% else %}
+        <p>Kontak utama dapat ditambahkan melalui Django admin.</p>
+      {% endif %}
+      <p><a class="button primary" href="{{ helpdesk_url }}">Lapor Insiden</a></p>
+      <h2>PGP Key</h2>
+      {% for key in public_keys %}
+        <p><a href="{{ key.file.url }}">{{ key.name }}</a></p>
+      {% empty %}
+        <p>Public key belum tersedia.</p>
+      {% endfor %}
+    </div>
+    <div class="map-box">
+      {% if contact and contact.maps %}
+        {{ contact.maps|safe }}
+      {% else %}
+        <p>Embed peta dapat diatur melalui Django admin.</p>
+      {% endif %}
+    </div>
+  </div>
+</section>
+{% endblock %}

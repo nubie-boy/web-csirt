@@ -1,0 +1,59 @@
+{% load static %}
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}{{ site_name }}{% endblock %}</title>
+  <link rel="stylesheet" href="{% static 'css/portal.css' %}">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="{% url 'home' %}">
+        <span class="brand-mark">CS</span>
+        <span>{{ site_name }}</span>
+      </a>
+      <nav class="nav-links" aria-label="Navigasi utama">
+        <a href="{% url 'home' %}">Beranda</a>
+        <a href="{% url 'profile' %}">Profil</a>
+        <a href="{% url 'services' %}">Layanan</a>
+        <a href="{% url 'guidance' %}">Panduan</a>
+        <a href="{% url 'post_list' %}">Artikel</a>
+        <a href="{% url 'contact' %}">Kontak</a>
+        <a class="nav-cta" href="{{ helpdesk_url }}">Lapor Insiden</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <section>
+        <h2>{{ site_name }}</h2>
+        <p>Portal informasi, peringatan, panduan, dan koordinasi penanganan insiden keamanan siber.</p>
+      </section>
+      <section>
+        <h2>Kontak</h2>
+        {% if footer_contact %}
+          <p>{{ footer_contact.address }}</p>
+          <p>{{ footer_contact.telephone }}<br><a href="mailto:{{ footer_contact.email }}">{{ footer_contact.email }}</a></p>
+        {% else %}
+          <p>Kontak utama dapat diatur melalui Django admin.</p>
+        {% endif %}
+      </section>
+      <section>
+        <h2>Akses Cepat</h2>
+        <p><a href="{% url 'post_list' %}">Artikel keamanan</a></p>
+        <p><a href="{% url 'guidance' %}">Panduan penanganan insiden</a></p>
+        {% if footer_public_key %}
+          <p><a href="{{ footer_public_key.file.url }}">Unduh PGP Key</a></p>
+        {% endif %}
+      </section>
+    </div>
+  </footer>
+</body>
+</html>

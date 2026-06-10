@@ -1,0 +1,104 @@
+{% extends "portal/base.html" %}
+
+{% block title %}Beranda - {{ site_name }}{% endblock %}
+
+{% block content %}
+<section class="hero">
+  <div class="container hero-grid">
+    <div class="hero-copy">
+      <p class="eyebrow">Computer Security Incident Response Team</p>
+      <h1>{{ site_name }}</h1>
+      {% if profile %}
+        <div class="hero-text">{{ profile.content|safe|truncatewords_html:42 }}</div>
+      {% else %}
+        <p>Portal resmi informasi keamanan siber, advisori, panduan, dan koordinasi penanganan insiden.</p>
+      {% endif %}
+      <div class="hero-actions">
+        <a class="button primary" href="{{ helpdesk_url }}">Lapor Insiden</a>
+        <a class="button secondary" href="{% url 'post_list' %}">Baca Artikel</a>
+      </div>
+    </div>
+    <div class="status-panel" aria-label="Ringkasan portal">
+      <div>
+        <span class="stat-number">{{ latest_posts|length }}</span>
+        <span>Artikel terbaru</span>
+      </div>
+      <div>
+        <span class="stat-number">{{ categories|length }}</span>
+        <span>Kategori informasi</span>
+      </div>
+      <div>
+        <span class="stat-number">24/7</span>
+        <span>Kanal pelaporan</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container content-layout">
+    <div>
+      <div class="section-heading">
+        <p class="eyebrow">Latest Post</p>
+        <h2>Informasi Keamanan Siber</h2>
+      </div>
+      <div class="card-grid">
+        {% for post in latest_posts %}
+          {% include "portal/partials/post_card.html" %}
+        {% empty %}
+          <p>Belum ada artikel yang dipublikasikan.</p>
+        {% endfor %}
+      </div>
+    </div>
+    <aside class="sidebar">
+      <section class="side-box">
+        <h2>Kategori</h2>
+        {% for category in categories %}
+          <a class="category-link" href="{% url 'post_by_category' category.slug %}">{{ category.name }}</a>
+        {% endfor %}
+      </section>
+      <section class="side-box">
+        <h2>Latest Article</h2>
+        {% if latest_article %}
+          <a class="latest-link" href="{{ latest_article.get_absolute_url }}">{{ latest_article.title }}</a>
+          <p>{{ latest_article.excerpt|truncatewords:18 }}</p>
+        {% else %}
+          <p>Artikel terbaru akan tampil di sini.</p>
+        {% endif %}
+      </section>
+    </aside>
+  </div>
+</section>
+
+<section class="section soft">
+  <div class="container split-grid">
+    <div>
+      <div class="section-heading">
+        <p class="eyebrow">Layanan</p>
+        <h2>Dukungan CSIRT</h2>
+      </div>
+      <div class="service-list">
+        {% for service in services %}
+          <article class="service-item">
+            <h3>{{ service.name }}</h3>
+            <div>{{ service.content|safe|truncatewords_html:24 }}</div>
+          </article>
+        {% endfor %}
+      </div>
+    </div>
+    <div>
+      <div class="section-heading">
+        <p class="eyebrow">Panduan</p>
+        <h2>Dokumen Rujukan</h2>
+      </div>
+      <div class="download-list">
+        {% for guidance in guidances %}
+          <a href="{{ guidance.file.url }}">{{ guidance.name }}</a>
+        {% empty %}
+          <p>Dokumen panduan dapat ditambahkan melalui admin.</p>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

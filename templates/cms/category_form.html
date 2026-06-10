@@ -1,0 +1,20 @@
+{% extends "cms/base.html" %}
+
+{% block title %}{{ page_title }}{% endblock %}
+{% block heading %}{{ page_title }}{% endblock %}
+
+{% block content %}
+<section class="panel narrow-panel">
+  <form class="stack-form" method="post">
+    {% csrf_token %}
+    <label for="{{ form.name.id_for_label }}">{{ form.name.label }}</label>
+    {{ form.name }}
+    {{ form.name.errors }}
+    <label for="{{ form.slug.id_for_label }}">{{ form.slug.label }}</label>
+    {{ form.slug }}
+    {{ form.slug.errors }}
+    <p class="help-text">Kosongkan slug untuk membuatnya otomatis dari nama kategori.</p>
+    <button class="button primary" type="submit">Simpan kategori</button>
+  </form>
+</section>
+{% endblock %}

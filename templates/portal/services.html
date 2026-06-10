@@ -1,0 +1,24 @@
+{% extends "portal/base.html" %}
+
+{% block title %}Layanan - {{ site_name }}{% endblock %}
+
+{% block content %}
+<section class="page-head">
+  <div class="container">
+    <p class="eyebrow">Layanan</p>
+    <h1>Layanan CSIRT</h1>
+  </div>
+</section>
+<section class="section">
+  <div class="container service-grid">
+    {% for service in services %}
+      <article class="service-card">
+        <h2>{{ service.name }}</h2>
+        <div>{{ service.content|safe }}</div>
+      </article>
+    {% empty %}
+      <p>Layanan dapat ditambahkan melalui Django admin.</p>
+    {% endfor %}
+  </div>
+</section>
+{% endblock %}

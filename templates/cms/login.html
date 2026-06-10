@@ -1,0 +1,31 @@
+{% load static %}
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Masuk CMS - {{ site_name }}</title>
+  <link rel="stylesheet" href="{% static 'css/cms.css' %}">
+</head>
+<body class="login-page">
+  <main class="login-card">
+    <div class="login-mark">CS</div>
+    <p class="eyebrow">Content Management System</p>
+    <h1>Masuk ke ruang redaksi</h1>
+    <p class="muted">Gunakan akun staf untuk mengelola artikel portal.</p>
+    <form method="post" class="stack-form">
+      {% csrf_token %}
+      {% if form.non_field_errors %}
+        <div class="form-errors">{{ form.non_field_errors }}</div>
+      {% endif %}
+      <label for="{{ form.username.id_for_label }}">Username</label>
+      {{ form.username }}
+      <label for="{{ form.password.id_for_label }}">Password</label>
+      {{ form.password }}
+      {% if next %}<input type="hidden" name="next" value="{{ next }}">{% endif %}
+      <button class="button primary wide" type="submit">Masuk</button>
+    </form>
+    <a class="back-link" href="{% url 'home' %}">Kembali ke situs publik</a>
+  </main>
+</body>
+</html>

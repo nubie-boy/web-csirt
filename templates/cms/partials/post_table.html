@@ -1,0 +1,39 @@
+<div class="table-wrap">
+  <table>
+    <thead>
+      <tr>
+        <th>Artikel</th>
+        <th>Kategori</th>
+        <th>Status</th>
+        <th>Diperbarui</th>
+        <th></th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for post in posts %}
+        <tr>
+          <td>
+            <strong>{{ post.title }}</strong>
+            <small>{{ post.author.get_full_name|default:post.author.username }}</small>
+          </td>
+          <td>{{ post.category.name }}</td>
+          <td>
+            {% if post.published %}
+              <span class="status published">Terbit</span>
+            {% else %}
+              <span class="status draft">Draft</span>
+            {% endif %}
+          </td>
+          <td>{{ post.updated_at|date:"d M Y, H:i" }}</td>
+          <td class="actions">
+            {% if post.published %}<a href="{{ post.get_absolute_url }}" target="_blank" rel="noopener">Lihat</a>{% endif %}
+            <a href="{% url 'cms:post_edit' post.pk %}">Edit</a>
+            {% if not compact %}<a class="danger-link" href="{% url 'cms:post_delete' post.pk %}">Hapus</a>{% endif %}
+          </td>
+        </tr>
+      {% empty %}
+        <tr><td colspan="5" class="empty-state">Belum ada artikel yang cocok.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>

@@ -1,0 +1,22 @@
+{% extends "cms/base.html" %}
+
+{% block title %}Artikel{% endblock %}
+{% block heading %}Artikel{% endblock %}
+
+{% block content %}
+<section class="panel">
+  <div class="panel-head">
+    <form class="filter-form" method="get">
+      <input type="search" name="q" value="{{ query }}" placeholder="Cari judul, ringkasan, atau kategori">
+      <select name="status">
+        <option value="">Semua status</option>
+        <option value="published" {% if status == "published" %}selected{% endif %}>Sudah terbit</option>
+        <option value="draft" {% if status == "draft" %}selected{% endif %}>Draft</option>
+      </select>
+      <button class="button secondary" type="submit">Filter</button>
+    </form>
+    <a class="button primary" href="{% url 'cms:post_create' %}">Tulis artikel</a>
+  </div>
+  {% include "cms/partials/post_table.html" with posts=posts %}
+</section>
+{% endblock %}

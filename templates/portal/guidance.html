@@ -1,0 +1,24 @@
+{% extends "portal/base.html" %}
+
+{% block title %}Panduan - {{ site_name }}{% endblock %}
+
+{% block content %}
+<section class="page-head">
+  <div class="container">
+    <p class="eyebrow">Panduan</p>
+    <h1>Panduan Penanganan Insiden</h1>
+  </div>
+</section>
+<section class="section">
+  <div class="container download-list wide">
+    {% for guidance in guidances %}
+      <a href="{{ guidance.file.url }}">
+        <span>{{ guidance.name }}</span>
+        <small>{{ guidance.size|filesizeformat }}</small>
+      </a>
+    {% empty %}
+      <p>Dokumen panduan dapat ditambahkan melalui Django admin.</p>
+    {% endfor %}
+  </div>
+</section>
+{% endblock %}

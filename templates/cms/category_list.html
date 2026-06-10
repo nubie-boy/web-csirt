@@ -1,0 +1,36 @@
+{% extends "cms/base.html" %}
+
+{% block title %}Kategori{% endblock %}
+{% block heading %}Kategori{% endblock %}
+
+{% block content %}
+<section class="panel">
+  <div class="panel-head">
+    <div>
+      <p class="eyebrow">Struktur Artikel</p>
+      <h2>Daftar kategori</h2>
+    </div>
+    <a class="button primary" href="{% url 'cms:category_create' %}">Tambah kategori</a>
+  </div>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Nama</th><th>Slug</th><th>Jumlah artikel</th><th></th></tr></thead>
+      <tbody>
+        {% for category in categories %}
+          <tr>
+            <td><strong>{{ category.name }}</strong></td>
+            <td>{{ category.slug }}</td>
+            <td>{{ category.posts.count }}</td>
+            <td class="actions">
+              <a href="{% url 'cms:category_edit' category.pk %}">Edit</a>
+              <a class="danger-link" href="{% url 'cms:category_delete' category.pk %}">Hapus</a>
+            </td>
+          </tr>
+        {% empty %}
+          <tr><td colspan="4" class="empty-state">Belum ada kategori.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+{% endblock %}

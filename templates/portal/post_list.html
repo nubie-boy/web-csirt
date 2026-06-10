@@ -1,0 +1,56 @@
+{% extends "portal/base.html" %}
+
+{% block title %}Artikel - {{ site_name }}{% endblock %}
+
+{% block content %}
+<section class="page-head">
+  <div class="container">
+    <p class="eyebrow">Artikel</p>
+    <h1>{% if selected_category %}{{ selected_category.name }}{% else %}Berita dan Advisori Keamanan{% endif %}</h1>
+    <form class="search-form" method="get">
+      <input type="search" name="q" value="{{ query }}" placeholder="Cari artikel keamanan...">
+      <button type="submit">Cari</button>
+    </form>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container content-layout">
+    <div>
+      <div class="card-grid">
+        {% for post in page_obj %}
+          {% include "portal/partials/post_card.html" %}
+        {% empty %}
+          <p>Tidak ada artikel yang cocok.</p>
+        {% endfor %}
+      </div>
+      {% if page_obj.paginator.num_pages > 1 %}
+        <nav class="pagination" aria-label="Pagination artikel">
+          {% if page_obj.has_previous %}
+            <a href="?page={{ page_obj.previous_page_number }}{% if query %}&q={{ query }}{% endif %}">Sebelumnya</a>
+          {% endif %}
+          <span>Halaman {{ page_obj.number }} dari {{ page_obj.paginator.num_pages }}</span>
+          {% if page_obj.has_next %}
+            <a href="?page={{ page_obj.next_page_number }}{% if query %}&q={{ query }}{% endif %}">Berikutnya</a>
+          {% endif %}
+        </nav>
+      {% endif %}
+    </div>
+    <aside class="sidebar">
+      <section class="side-box">
+        <h2>Kategori</h2>
+        <a class="category-link" href="{% url 'post_list' %}">Semua Artikel</a>
+        {% for category in categories %}
+          <a class="category-link" href="{% url 'post_by_category' category.slug %}">{{ category.name }}</a>
+        {% endfor %}
+      </section>
+      <section class="side-box">
+        <h2>Latest Article</h2>
+        {% for post in latest_posts %}
+          <a class="latest-link" href="{{ post.get_absolute_url }}">{{ post.title }}</a>
+        {% endfor %}
+      </section>
+    </aside>
+  </div>
+</section>
+{% endblock %}

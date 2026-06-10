@@ -1,0 +1,28 @@
+{% extends "portal/base.html" %}
+
+{% block title %}{{ post.title }} - {{ site_name }}{% endblock %}
+
+{% block content %}
+<article class="article">
+  <div class="container article-wrap">
+    <a class="badge" href="{% url 'post_by_category' post.category.slug %}">{{ post.category.name }}</a>
+    <h1>{{ post.title }}</h1>
+    <p class="meta">{{ post.author.get_full_name|default:post.author.username }} · {{ post.published_at|date:"d M Y" }}</p>
+    {% if post.image %}
+      <img class="article-image" src="{{ post.image.url }}" alt="{{ post.title }}">
+    {% endif %}
+    <div class="article-body">{{ post.body|safe }}</div>
+
+    {% if related_posts %}
+      <section class="related">
+        <h2>Artikel Terkait</h2>
+        <div class="card-grid">
+          {% for post in related_posts %}
+            {% include "portal/partials/post_card.html" %}
+          {% endfor %}
+        </div>
+      </section>
+    {% endif %}
+  </div>
+</article>
+{% endblock %}
